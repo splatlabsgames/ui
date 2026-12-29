@@ -5,6 +5,8 @@ starts with `0.`, any release may change the API.
 
 ## Unreleased
 
+## 0.1.2 (2026-12-29)
+
 - `useToy`, with `ToyProps`, `ToyFrame` and `onOff`: what a small widget with
   something to try shares. It was in the electronics kit.
 - Small parts for a widget's stage: `Button`, `Switch`, `PickList`, `TextBox`,
