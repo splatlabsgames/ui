@@ -1,0 +1,750 @@
+/*
+ * The styles of @splatlabsgames/ui. Every class and color here starts with
+ * "splat-", so it can't change the page it is on. To change a color or the
+ * font, set its variable on `:root` in your own stylesheet:
+ *
+ *   :root {
+ *     --splat-brand: #7a3fd1;
+ *     --splat-font: "Nunito", sans-serif;
+ *   }
+ *
+ * `:where()` weighs nothing, so yours wins wherever it is loaded.
+ */
+
+/* ---- Colors: Standard, which Calm uses too ---- */
+
+:where(:root, [data-splat-look]) {
+  /* Words, and what they sit on. */
+  --splat-ink: #07143f;
+  --splat-ink-soft: #24396d;
+  --splat-ink-quiet: #607493;
+  --splat-ink-on-fill: #ffffff;
+  --splat-paper: #ffffff;
+  --splat-tint: #eef6ff;
+  --splat-tint-strong: #d8eaff;
+
+  /* Edges and focus rings. */
+  --splat-edge: #b6c9df;
+  --splat-edge-soft: #c9def2;
+  --splat-edge-strong: #7eb6e8;
+  --splat-focus: #07143f;
+  --splat-focus-on-fill: #ffffff;
+
+  /* The widget's own color: its title bar, its box and its buttons. */
+  --splat-brand: #2f7de1;
+  --splat-brand-light: #4a97ff;
+  --splat-brand-strong: #2b6fd0;
+  --splat-brand-deep: #2563be;
+  --splat-brand-edge: #1b4f9e;
+  --splat-brand-soft: #a9d0ff;
+
+  /* Gold for what matters most, green for what went well. */
+  --splat-accent: #fdb70e;
+  --splat-accent-soft: #fff1c2;
+  --splat-good: #3a9a2d;
+  --splat-good-soft: #8ee36a;
+  --splat-shadow: #14355e;
+
+  /* What is written straight on the title bar and the bar under the stage. */
+  --splat-bar-ink: #e5f4ff;
+  /* The stage, before anything is on it. */
+  --splat-stage: #241c45;
+
+  /* Drawers, and what is picked from them. */
+  --splat-drawer: #218fe5;
+  --splat-drawer-ink: #142a57;
+  --splat-drawer-quiet: #4d5f82;
+  --splat-drawer-edge: #d5dbe6;
+  --splat-row: #f6f7fa;
+  --splat-row-hover: #edf1f7;
+  --splat-row-edge: #d9dee8;
+  --splat-row-edge-hover: #b8c3d6;
+  --splat-picked: #e3eeff;
+  --splat-picked-edge: #2f6fe0;
+  --splat-drawer-focus: #0d1f45;
+}
+
+/* ---- Colors: High contrast ---- */
+
+:where([data-splat-look="contrast"]) {
+  --splat-ink-quiet: #3d4d6a;
+  --splat-edge: #6b7c99;
+  --splat-edge-soft: #7d8aa3;
+  --splat-edge-strong: #5c6f91;
+  --splat-brand: #1b4f9e;
+  --splat-brand-light: #1b4f9e;
+  --splat-brand-strong: #173f8a;
+  --splat-brand-deep: #0d2a5c;
+  --splat-brand-edge: #07143f;
+  --splat-brand-soft: #ffffff;
+  --splat-good: #14532d;
+  --splat-shadow: transparent;
+}
+
+/* The same, for a device that asks for it on a page that hasn't chosen. */
+@media (prefers-contrast: more) {
+  :where(:root:not([data-splat-look])) {
+    --splat-ink-quiet: #3d4d6a;
+    --splat-edge: #6b7c99;
+    --splat-edge-soft: #7d8aa3;
+    --splat-edge-strong: #5c6f91;
+    --splat-brand: #1b4f9e;
+    --splat-brand-light: #1b4f9e;
+    --splat-brand-strong: #173f8a;
+    --splat-brand-deep: #0d2a5c;
+    --splat-brand-edge: #07143f;
+    --splat-brand-soft: #ffffff;
+    --splat-good: #14532d;
+    --splat-shadow: transparent;
+  }
+}
+
+/*
+ * What a page often sets on every element or button. These weigh more than
+ * a page's own `*` and `button`, wherever it loads them.
+ */
+:is(.splat-frame, .splat-drawer, .splat-choices),
+:is(.splat-frame, .splat-drawer, .splat-choices) :where(*) {
+  box-sizing: border-box;
+}
+
+:is(.splat-frame, .splat-drawer, .splat-choices) :is(button, h2) {
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+/* ---- The widget's box ---- */
+
+.splat-frame {
+  container-type: inline-size;
+  display: grid;
+  gap: 0;
+  /* In the middle, never wider than its room. */
+  max-width: 100%;
+  margin-inline: auto;
+  padding: 0;
+  background: var(--splat-brand);
+  border: 4px solid var(--splat-brand);
+  border-radius: 22px;
+  outline: none;
+  box-shadow:
+    0 0 0 2px var(--splat-brand-soft),
+    0 14px 34px color-mix(in srgb, var(--splat-shadow) 30%, transparent);
+}
+
+/* It takes the keys: a ring round the box's own pale one. */
+.splat-frame:focus-visible {
+  box-shadow:
+    0 0 0 2px var(--splat-brand-soft),
+    0 0 0 5px var(--splat-brand-strong),
+    0 14px 34px color-mix(in srgb, var(--splat-shadow) 30%, transparent);
+}
+
+/* Expanded: it fills the window, its stage as big as fits in the middle. */
+.splat-frame[data-full-screen] {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  grid-template-rows: auto minmax(0, 1fr);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* ---- Its title bar ---- */
+
+.splat-frame-header {
+  position: relative;
+  z-index: 9;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content;
+  align-items: center;
+  gap: 8px 12px;
+  padding: 8px;
+  color: var(--splat-bar-ink);
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='70' viewBox='0 0 140 70'%3E%3Cg fill='%2386bbff' fill-opacity='.55'%3E%3Cpath d='M14 8l2.4 5 5.4.6-4 3.7 1.1 5.3L14 20l-4.9 2.6 1.1-5.3-4-3.7 5.4-.6z'/%3E%3Cpath d='M118 14l1.6 3.3 3.6.4-2.7 2.5.7 3.5-3.2-1.8-3.2 1.8.7-3.5-2.7-2.5 3.6-.4z'/%3E%3Cpath d='M70 48l1.2 2.5 2.7.3-2 1.8.6 2.7-2.5-1.4-2.4 1.4.5-2.7-2-1.8 2.7-.3z'/%3E%3Cpath d='M30 50l1.6 3.3 3.6.4-2.7 2.5.7 3.5-3.2-1.8-3.2 1.8.7-3.5-2.7-2.5 3.6-.4z'/%3E%3C/g%3E%3C/svg%3E")
+      repeat-x left top / 140px 70px,
+    linear-gradient(
+      180deg,
+      var(--splat-brand-light) 0%,
+      var(--splat-brand) 100%
+    );
+  border-radius: 18px 18px 0 0;
+  font-family: var(--splat-font, inherit);
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+/* As wide as its words, so the logo knows where they end. */
+.splat-frame-names {
+  display: flex;
+  min-width: 0;
+  max-width: 100%;
+  align-items: center;
+  justify-self: start;
+  gap: 8px;
+}
+
+.splat-frame-title {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--splat-ink-on-fill);
+  font-family: var(--splat-title-font, var(--splat-font, inherit));
+  font-size: 20px;
+  font-weight: var(--splat-title-weight, 800);
+  line-height: 1.15;
+  text-overflow: ellipsis;
+  text-shadow: 0 2px 0 var(--splat-brand-edge);
+  white-space: nowrap;
+}
+
+.splat-frame-kind {
+  flex: none;
+  padding: 4px 9px;
+  color: var(--splat-ink-soft);
+  background: var(--splat-tint);
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+/* useLogoPlace moves it along, or hides it where it doesn't fit. */
+.splat-frame-logo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 2;
+  display: flex;
+  height: 40px;
+  align-items: center;
+  transform: translate(-50%, -50%);
+}
+
+.splat-frame-logo > a {
+  display: block;
+  height: 100%;
+  border-radius: 10px;
+}
+
+.splat-frame-logo > a:focus-visible {
+  outline: 3px solid var(--splat-focus-on-fill);
+  outline-offset: 2px;
+}
+
+.splat-frame-logo :where(img, svg) {
+  display: block;
+  width: auto;
+  height: 100%;
+}
+
+.splat-frame-tools,
+.splat-frame-menu {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.splat-frame-menu {
+  margin-left: auto;
+}
+
+/* ---- Buttons in the title bar and in the bar under the stage ---- */
+
+.splat-button {
+  display: inline-flex;
+  box-sizing: border-box;
+  height: 33px;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 0 12px;
+  color: var(--splat-ink-on-fill);
+  background: var(--splat-brand-strong);
+  border: 2px solid var(--splat-ink-on-fill);
+  border-radius: 10px;
+  box-shadow: 0 2px 0 var(--splat-brand-edge);
+  cursor: pointer;
+  font-family: var(--splat-font, inherit);
+  font-size: 13px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.splat-button:hover {
+  background: var(--splat-brand-deep);
+}
+
+.splat-button svg {
+  display: block;
+}
+
+/* A button that is on: pale. */
+.splat-button[aria-pressed="true"] {
+  color: var(--splat-ink-soft);
+  background: var(--splat-tint);
+}
+
+.splat-button[aria-pressed="true"]:hover {
+  background: var(--splat-paper);
+}
+
+.splat-button.splat-frame-more {
+  display: none;
+  width: 33px;
+  justify-content: center;
+  padding: 0;
+}
+
+/* ---- The stage, the bar under it and the helper, one over the other ---- */
+
+.splat-frame-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  padding: 8px;
+  background: var(--splat-paper);
+  border-radius: 16px;
+}
+
+.splat-frame[data-full-screen] > .splat-frame-body {
+  /* Safe: what is taller than the window starts at the top, to scroll. */
+  align-content: safe center;
+  justify-items: center;
+  overflow: auto;
+}
+
+.splat-frame-column {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  min-width: 0;
+}
+
+.splat-frame-stage {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  container-type: inline-size;
+  background: var(--splat-stage);
+  border: 4px solid var(--splat-brand);
+  border-radius: 16px;
+  box-shadow: 0 0 0 2px var(--splat-brand-soft);
+}
+
+.splat-frame-bar {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  background: linear-gradient(
+    180deg,
+    var(--splat-brand-light) 0%,
+    var(--splat-brand) 100%
+  );
+  border: 4px solid var(--splat-brand);
+  border-radius: 16px;
+  box-shadow: 0 0 0 2px var(--splat-brand-soft);
+}
+
+.splat-frame-progress {
+  margin-right: auto;
+  color: var(--splat-bar-ink);
+  font-family: var(--splat-font, inherit);
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+/* ---- A narrow frame ---- */
+
+/* The title bar's buttons are in a menu. */
+@container (max-width: 639.98px) {
+  .splat-frame-header {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .splat-frame-tools {
+    justify-self: end;
+  }
+
+  .splat-button.splat-frame-more {
+    display: inline-flex;
+  }
+
+  .splat-frame-menu {
+    position: absolute;
+    top: calc(100% - 4px);
+    right: 8px;
+    z-index: 30;
+    display: none;
+    box-sizing: border-box;
+    max-width: calc(100cqw - 16px);
+    flex-flow: column nowrap;
+    align-items: stretch;
+    margin: 0;
+    padding: 8px;
+    background: var(--splat-brand);
+    border: 2px solid var(--splat-ink-on-fill);
+    border-radius: 12px;
+    box-shadow: 0 10px 24px rgb(6 23 44 / 35%);
+  }
+
+  .splat-frame-menu[data-open] {
+    display: flex;
+  }
+
+  .splat-frame-menu .splat-button {
+    width: 100%;
+  }
+}
+
+/* The bar's buttons have no pictures, so it stays one row. */
+@container (max-width: 619.98px) {
+  .splat-frame-bar .splat-button svg {
+    display: none;
+  }
+}
+
+/* A phone held upright: they are smaller too, so it is two rows, not three. */
+@container (max-width: 519.98px) {
+  .splat-frame-bar {
+    gap: 6px;
+  }
+
+  .splat-frame-bar .splat-button {
+    padding: 0 8px;
+    font-size: 12px;
+  }
+}
+
+/* ---- Drawers ---- */
+
+.splat-drawer {
+  min-width: 0;
+  flex: 0 0 auto;
+  overflow: hidden;
+  color: var(--splat-drawer-ink);
+  background: var(--splat-paper);
+  border: 2px solid var(--splat-drawer);
+  border-radius: 14px;
+  font-family: var(--splat-font, inherit);
+}
+
+/*
+ * The header's columns: its name, its actions, the chevron. The toggle is
+ * under all three, so the whole row opens the drawer.
+ */
+.splat-drawer-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  color: var(--splat-ink-on-fill);
+  background: var(--splat-drawer);
+}
+
+.splat-drawer-toggle {
+  display: grid;
+  min-width: 0;
+  min-height: 52px;
+  grid-column: 1 / -1;
+  grid-row: 1;
+  grid-template-columns: subgrid;
+  align-items: center;
+  margin: 0;
+  padding: 6px 14px;
+  color: inherit;
+  background: none;
+  border: 0;
+  border-radius: 12px;
+  cursor: pointer;
+  font-family: inherit;
+  text-align: left;
+}
+
+.splat-drawer-toggle:focus-visible {
+  outline: 3px solid var(--splat-drawer-focus);
+  outline-offset: -4px;
+}
+
+.splat-drawer-name {
+  display: flex;
+  min-width: 0;
+  grid-column: 1;
+  align-items: center;
+  gap: 12px;
+}
+
+.splat-drawer-icon {
+  display: grid;
+  width: 24px;
+  flex: 0 0 auto;
+  place-items: center;
+  font-size: 20px;
+}
+
+.splat-drawer-title {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  color: inherit;
+  font-family: inherit;
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.35;
+  overflow-wrap: break-word;
+}
+
+.splat-drawer-chevron {
+  display: grid;
+  width: 28px;
+  grid-column: 3;
+  place-items: center;
+  margin-left: 8px;
+  font-size: 16px;
+}
+
+.splat-drawer-chevron svg {
+  transform: rotate(180deg);
+  transition: transform 160ms ease;
+}
+
+.splat-drawer[data-shut] .splat-drawer-chevron svg {
+  transform: none;
+}
+
+:where([data-splat-look="calm"], [data-splat-look="contrast"])
+  .splat-drawer-chevron
+  svg {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .splat-drawer-chevron svg {
+    transition: none;
+  }
+}
+
+.splat-drawer-actions {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  grid-column: 2;
+  grid-row: 1;
+  justify-content: flex-end;
+  gap: 6px;
+  padding: 6px 0 6px 8px;
+}
+
+.splat-drawer-actions button {
+  display: inline-flex;
+  min-height: 34px;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 4px 11px;
+  color: var(--splat-drawer-ink);
+  background: var(--splat-paper);
+  border: 2px solid var(--splat-drawer-edge);
+  border-radius: 10px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.splat-drawer-actions button:hover:not(:disabled) {
+  background: var(--splat-row-hover);
+}
+
+.splat-drawer-actions button:focus-visible {
+  outline: 3px solid var(--splat-drawer-focus);
+  outline-offset: 2px;
+}
+
+.splat-drawer-actions button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.splat-drawer-body {
+  display: block;
+  padding: 12px;
+}
+
+.splat-drawer-body[hidden] {
+  display: none;
+}
+
+/* ---- A drawer's tiles: one column, or two where there is room ---- */
+
+.splat-tiles {
+  container-type: inline-size;
+}
+
+.splat-tiles-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+
+@container (min-width: 400px) {
+  .splat-tiles-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.splat-tile {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  min-height: 58px;
+  grid-template-columns: 44px minmax(0, 1fr) 20px;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  padding: 6px 10px 6px 8px;
+  color: var(--splat-drawer-ink);
+  background: var(--splat-row);
+  border: 2px solid var(--splat-row-edge);
+  border-radius: 12px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: left;
+}
+
+.splat-tile:hover:not(:disabled) {
+  background: var(--splat-row-hover);
+  border-color: var(--splat-row-edge-hover);
+}
+
+.splat-tile[aria-pressed="true"],
+.splat-tile[aria-pressed="true"]:hover:not(:disabled) {
+  background: var(--splat-picked);
+  border-color: var(--splat-picked-edge);
+}
+
+/* Focus is a dark ring outside the row, apart from the picked row's blue. */
+.splat-tile:focus-visible {
+  outline: 3px solid var(--splat-drawer-focus);
+  outline-offset: 2px;
+}
+
+.splat-tile:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.splat-tile-picture {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+}
+
+.splat-tile-label {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.splat-tile-mark {
+  display: grid;
+  width: 20px;
+  place-items: center;
+  color: var(--splat-picked-edge);
+  font-size: 17px;
+}
+
+/* ---- Choices with pictures ---- */
+
+.splat-choices {
+  display: grid;
+  grid-template-columns: repeat(var(--splat-choice-columns, 2), minmax(0, 1fr));
+  gap: 8px;
+}
+
+.splat-choices[data-columns="auto"] {
+  grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+}
+
+.splat-choice {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin: 0;
+  padding: 10px 6px 9px;
+  color: var(--splat-drawer-ink);
+  background: var(--splat-row);
+  border: 2px solid var(--splat-row-edge);
+  border-radius: 15px;
+  cursor: pointer;
+  font: inherit;
+  font-family: var(--splat-font, inherit);
+  text-align: center;
+}
+
+.splat-choice:hover:not(:disabled) {
+  background: var(--splat-row-hover);
+  border-color: var(--splat-row-edge-hover);
+}
+
+.splat-choice[aria-pressed="true"],
+.splat-choice[aria-pressed="true"]:hover:not(:disabled) {
+  background: var(--splat-picked);
+  border-color: var(--splat-picked-edge);
+}
+
+.splat-choice[aria-pressed="true"]::after {
+  position: absolute;
+  top: 5px;
+  right: 6px;
+  color: var(--splat-picked-edge);
+  content: "\2714";
+  font-size: 13px;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.splat-choice:focus-visible {
+  outline: 3px solid var(--splat-drawer-focus);
+  outline-offset: 2px;
+}
+
+.splat-choice:disabled {
+  cursor: default;
+}
+
+.splat-choice strong {
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.splat-choice-picture {
+  display: flex;
+  min-height: 46px;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+.splat-choice-help {
+  color: var(--splat-drawer-quiet);
+  font-size: 13px;
+  line-height: 1.3;
+}
