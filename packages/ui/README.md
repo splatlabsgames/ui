@@ -77,6 +77,13 @@ import them yourself, as above, add
 | `Drawer`                          | A header that opens and shuts what is under it. With a `storageKey`, the browser remembers.                                                       |
 | `TileDrawer`, `Tile`              | A drawer of rows to pick from, each with a picture and a name.                                                                                    |
 | `PictureChoices`, `PictureChoice` | Big choices, with a picture, a name and a few words.                                                                                              |
+| `Button`                          | A button on the stage. `look="main"` is the one to press next, and `look="danger"` is for what can't be undone. With `pressed` it is on or off.   |
+| `Switch`                          | A switch that is on or off, and says which.                                                                                                       |
+| `PickList`                        | One thing picked from a short list.                                                                                                               |
+| `TextBox`                         | A box to type a few words in.                                                                                                                     |
+| `Checklist`                       | Things to do, each with a box that is checked when it is done.                                                                                    |
+| `Says`                            | What just happened, in a line that a screen reader reads out when it changes. Green with `good`, red with `good={false}`.                         |
+| `Note`                            | A few words that explain something, in a pale box.                                                                                                |
 
 Every prop is described in the TypeScript types, so your editor shows it.
 
@@ -100,6 +107,53 @@ export default function Shapes() {
         </Tile>
       ))}
     </TileDrawer>
+  );
+}
+```
+
+The small parts go on the stage, or anywhere else:
+
+```tsx
+import { useState } from "react";
+import {
+  Button,
+  Checklist,
+  Note,
+  PickList,
+  Says,
+  Switch,
+  TextBox,
+} from "@splatlabsgames/ui";
+
+export default function Lamp() {
+  const [on, setOn] = useState(false);
+  const [color, setColor] = useState("white");
+  const [name, setName] = useState("");
+  const [saved, setSaved] = useState(false);
+  return (
+    <div style={{ display: "grid", gap: 8 }}>
+      <Note title="A lamp of your own.">Do all three things.</Note>
+      <Switch label="The lamp" on={on} onTurn={setOn} />
+      <PickList
+        label="Its color"
+        value={color}
+        from={["white", "red", "blue"]}
+        onPick={setColor}
+      />
+      <TextBox label="Its name" value={name} most={20} onType={setName} />
+      <Checklist
+        label="What to do"
+        items={[
+          { words: "Switch the lamp on", done: on },
+          { words: "Make it blue", done: color === "blue" },
+          { words: "Give it a name", done: name !== "" },
+        ]}
+      />
+      <Button look="main" disabled={!on} onClick={() => setSaved(true)}>
+        Save
+      </Button>
+      <Says good={saved ? true : undefined}>{saved ? "Saved!" : ""}</Says>
+    </div>
   );
 }
 ```
@@ -173,6 +227,11 @@ export default function Star() {
   own `"use client"` line.
 - **A frame of your own** can use what `WidgetFrame` is made with: `useExpand`,
   `useToolsMenu`, `useLogoPlace`, `heightInView` and `scrollPanel`.
+- **A toy of your own**, a small widget with something to try and perhaps a
+  goal, can use `useToy`. It tells your page the first time the toy is used
+  and when its goal is reached, and says when its room is as narrow as a
+  phone. `ToyProps` and `ToyFrame` are what such a toy takes from its page, and
+  `onOff` names a switch's state.
 - **The icons are Font Awesome's,** which adds a `<style>` of its own to the
   page. If your site doesn't allow that,
   [load its stylesheet yourself](https://docs.fontawesome.com/web/dig-deeper/security#content-security-policy).

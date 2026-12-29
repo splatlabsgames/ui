@@ -10,12 +10,10 @@ import { blocksIn } from "./readme";
 
 test("the README's components do what it says", async () => {
   const blocks = await blocksIn("README.md");
-  assert.equal(blocks.length, 3);
-  const [Counter, Shapes, Star] = blocks.map((block) => block.default) as [
-    ComponentType,
-    ComponentType,
-    ComponentType,
-  ];
+  assert.equal(blocks.length, 4);
+  const [Counter, Shapes, Lamp, Star] = blocks.map(
+    (block) => block.default,
+  ) as [ComponentType, ComponentType, ComponentType, ComponentType];
 
   await draw(<Counter />);
   const progress = () =>
@@ -31,6 +29,19 @@ test("the README's components do what it says", async () => {
   await press(tile("Square"));
   assert.equal(tile("Square").getAttribute("aria-pressed"), "true");
   assert.equal(tile("Circle").getAttribute("aria-pressed"), "false");
+
+  await draw(<Lamp />);
+  assert.equal(button("Save").disabled, true);
+  await press(document.querySelector<HTMLElement>("[role='switch']")!);
+  await press(button("Save"));
+  assert.equal(
+    document.querySelector("[role='status']")!.textContent,
+    "Saved!",
+  );
+  assert.equal(
+    document.querySelectorAll(".splat-checklist-item[data-done]").length,
+    1,
+  );
 
   await draw(<Star />);
   assert.equal(document.querySelector("span")!.className, "star twinkle");

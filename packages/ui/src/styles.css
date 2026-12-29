@@ -43,6 +43,9 @@
   --splat-accent-soft: #fff1c2;
   --splat-good: #3a9a2d;
   --splat-good-soft: #8ee36a;
+  /* Green and red that words can be written in. */
+  --splat-good-ink: #14532d;
+  --splat-bad: #a82319;
   --splat-shadow: #14355e;
 
   /* What is written straight on the title bar and the bar under the stage. */
@@ -78,6 +81,7 @@
   --splat-brand-edge: #07143f;
   --splat-brand-soft: #ffffff;
   --splat-good: #14532d;
+  --splat-bad: #8a1f12;
   --splat-shadow: transparent;
 }
 
@@ -95,6 +99,7 @@
     --splat-brand-edge: #07143f;
     --splat-brand-soft: #ffffff;
     --splat-good: #14532d;
+    --splat-bad: #8a1f12;
     --splat-shadow: transparent;
   }
 }
@@ -747,4 +752,231 @@
   color: var(--splat-drawer-quiet);
   font-size: 13px;
   line-height: 1.3;
+}
+
+/* ---- A button on the stage ---- */
+
+.splat-push {
+  box-sizing: border-box;
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: 0;
+  padding: 6px 16px;
+  color: var(--splat-ink);
+  background: var(--splat-paper);
+  border: 2px solid var(--splat-edge);
+  border-radius: 10px;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 800;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.splat-push:hover:not(:disabled) {
+  border-color: var(--splat-edge-strong);
+}
+
+.splat-push[aria-pressed="true"] {
+  background: var(--splat-accent-soft);
+  border-color: var(--splat-accent);
+}
+
+.splat-push[data-look="main"] {
+  color: var(--splat-ink-on-fill);
+  background: var(--splat-brand-strong);
+  border-color: var(--splat-brand-edge);
+}
+
+.splat-push[data-look="danger"] {
+  color: var(--splat-ink-on-fill);
+  background: var(--splat-bad);
+  border-color: var(--splat-bad);
+}
+
+.splat-push:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+
+/* ---- A switch ---- */
+
+.splat-switch {
+  box-sizing: border-box;
+  display: inline-flex;
+  min-width: 84px;
+  min-height: 34px;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 2px 10px 2px 4px;
+  color: var(--splat-ink);
+  background: var(--splat-paper);
+  border: 2px solid var(--splat-edge);
+  border-radius: 999px;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 800;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.splat-switch:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+
+.splat-switch-track {
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  width: 38px;
+  height: 22px;
+  flex: none;
+  background: var(--splat-tint-strong);
+  border: 2px solid var(--splat-ink-quiet);
+  border-radius: 999px;
+}
+
+.splat-switch-knob {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  display: block;
+  width: 14px;
+  height: 14px;
+  background: var(--splat-ink-quiet);
+  border-radius: 50%;
+}
+
+.splat-switch[aria-checked="true"] > .splat-switch-track {
+  background: var(--splat-good-ink);
+  border-color: var(--splat-good-ink);
+}
+
+.splat-switch[aria-checked="true"] .splat-switch-knob {
+  left: 18px;
+  background: var(--splat-paper);
+}
+
+/* ---- A list to pick from, and a box to type in ---- */
+
+.splat-pick,
+.splat-text-box {
+  box-sizing: border-box;
+  max-width: 100%;
+  min-height: 40px;
+  margin: 0;
+  padding: 6px 10px;
+  color: var(--splat-ink);
+  background: var(--splat-paper);
+  border: 2px solid var(--splat-ink-quiet);
+  border-radius: 10px;
+  font: inherit;
+  font-weight: 700;
+}
+
+.splat-pick {
+  cursor: pointer;
+}
+
+.splat-text-box[data-wide] {
+  width: 100%;
+}
+
+.splat-text-box::placeholder {
+  color: var(--splat-ink-quiet);
+  opacity: 1;
+}
+
+/* In a line of words. */
+:is(.splat-pick, .splat-text-box)[data-small] {
+  min-height: 30px;
+  padding: 1px 6px;
+  border-radius: 7px;
+}
+
+:is(.splat-pick, .splat-text-box):disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+
+:is(.splat-push, .splat-switch, .splat-pick, .splat-text-box):focus-visible {
+  outline: 3px solid var(--splat-focus);
+  outline-offset: 2px;
+}
+
+/* ---- A checklist ---- */
+
+.splat-checklist {
+  display: grid;
+  gap: 4px;
+  color: var(--splat-ink);
+}
+
+.splat-checklist-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.splat-checklist-item[data-done] {
+  color: var(--splat-good-ink);
+}
+
+.splat-checklist-mark {
+  display: grid;
+  box-sizing: border-box;
+  width: 22px;
+  height: 22px;
+  flex: none;
+  place-items: center;
+  font-size: 12px;
+  background: var(--splat-paper);
+  border: 2px solid var(--splat-edge);
+  border-radius: 6px;
+}
+
+[data-done] > .splat-checklist-mark {
+  color: var(--splat-ink-on-fill);
+  background: var(--splat-good-ink);
+  border-color: var(--splat-good-ink);
+}
+
+/* Words for a screen reader only. */
+.splat-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---- What just happened, and a note ---- */
+
+.splat-says {
+  min-height: 42px;
+  color: var(--splat-ink-soft);
+}
+
+.splat-says[data-good] {
+  color: var(--splat-good-ink);
+  font-weight: 800;
+}
+
+.splat-says[data-bad] {
+  color: var(--splat-bad);
+}
+
+.splat-note {
+  box-sizing: border-box;
+  padding: 10px 12px;
+  color: var(--splat-ink);
+  background: var(--splat-accent-soft);
+  border: 2px solid var(--splat-accent);
+  border-radius: 12px;
 }

@@ -54,3 +54,15 @@ main {
   border: 1px solid #8493ab;
   border-radius: 8px;
 }
+
+.small-parts {
+  display: grid;
+  gap: 10px;
+  font-weight: 700;
+}
+
+.small-parts .row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}

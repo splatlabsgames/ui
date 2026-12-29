@@ -5,17 +5,25 @@ import {
   faMinus,
   faPlus,
   faShapes,
+  faSliders,
   faVolumeHigh,
   faWandMagicSparkles,
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
+  Button,
+  Checklist,
   Drawer,
   FrameButton,
   FrameProgress,
+  Note,
+  PickList,
   PictureChoice,
   PictureChoices,
   SPLAT_LOOKS,
+  Says,
+  Switch,
+  TextBox,
   Tile,
   TileDrawer,
   WidgetFrame,
@@ -167,6 +175,65 @@ function Choices() {
   );
 }
 
+function SmallParts() {
+  const [on, setOn] = useState(false);
+  const [color, setColor] = useState("white");
+  const [name, setName] = useState("");
+  const [saved, setSaved] = useState<boolean | undefined>(undefined);
+  return (
+    <Drawer title="Small parts" icon={faSliders}>
+      <div className="small-parts">
+        <Note title="A lamp of your own.">Do all three things, then save.</Note>
+        <div className="row">
+          <Switch label="The lamp" on={on} onTurn={setOn} />
+          <PickList
+            label="Its color"
+            value={color}
+            from={["white", "red", "blue"]}
+            onPick={setColor}
+          />
+        </div>
+        <TextBox
+          label="Its name"
+          hint="Its name"
+          value={name}
+          most={20}
+          onType={setName}
+        />
+        <Checklist
+          label="What to do"
+          items={[
+            { words: "Switch the lamp on", done: on },
+            { words: "Make it blue", done: color === "blue" },
+            { words: "Give it a name", done: name !== "" },
+          ]}
+        />
+        <div className="row">
+          <Button
+            look="main"
+            onClick={() => setSaved(on && color === "blue" && name !== "")}
+          >
+            Save
+          </Button>
+          <Button pressed={on} onClick={() => setOn(!on)}>
+            Lamp
+          </Button>
+          <Button look="danger" onClick={() => setSaved(undefined)}>
+            Forget
+          </Button>
+        </div>
+        <Says good={saved}>
+          {saved === undefined
+            ? ""
+            : saved
+              ? "Saved!"
+              : "Not yet. Do all three things first."}
+        </Says>
+      </div>
+    </Drawer>
+  );
+}
+
 function Look({ look }: { look: SplatLook }) {
   const { name, about } = LOOKS[look];
   return (
@@ -178,6 +245,7 @@ function Look({ look }: { look: SplatLook }) {
       <div className="shelf">
         <Shapes />
         <Choices />
+        <SmallParts />
       </div>
       <ul className="swatches">
         {COLORS.map((color) => (

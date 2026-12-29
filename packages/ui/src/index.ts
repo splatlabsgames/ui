@@ -1,5 +1,14 @@
 export { useExpand, useLogoPlace, useToolsMenu } from "./chrome";
 export { PictureChoice, PictureChoices } from "./choices";
+export {
+  Button,
+  Checklist,
+  Note,
+  PickList,
+  Says,
+  Switch,
+  TextBox,
+} from "./controls";
 export { Drawer, Tile, TileDrawer } from "./drawer";
 export {
   FrameButton,
@@ -14,4 +23,5 @@ export {
   watchLook,
   type SplatLook,
 } from "./look";
+export { onOff, useToy, type ToyFrame, type ToyProps } from "./toy";
 export { VIEW_GAP, heightInView, scrollPanel } from "./view";

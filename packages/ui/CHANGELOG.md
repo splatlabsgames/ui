@@ -5,6 +5,13 @@ starts with `0.`, any release may change the API.
 
 ## Unreleased
 
+- `useToy`, with `ToyProps`, `ToyFrame` and `onOff`: what a small widget with
+  something to try shares. It was in the electronics kit.
+- Small parts for a widget's stage: `Button`, `Switch`, `PickList`, `TextBox`,
+  `Checklist`, `Says` and `Note`. The web toys are built from them.
+- Two new colors that words can be written in: `--splat-good-ink` and
+  `--splat-bad`.
+
 ## 0.1.1 (2026-12-29)
 
 The first release made from GitHub. The code is the same as 0.1.0's.
