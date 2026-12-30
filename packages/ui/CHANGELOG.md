@@ -5,6 +5,8 @@ starts with `0.`, any release may change the API.
 
 ## Unreleased
 
+## 0.1.3 (2026-12-30)
+
 - `PretendBrowser`: a pretend browser with an address, over a page you draw.
   It was in the web toys. New here: a Forward button, a tab that shows the
   page's title, and Back and Forward buttons that stay in the bar when there is
