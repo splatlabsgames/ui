@@ -65,7 +65,14 @@ test("the device's High contrast colors are the chosen ones", () => {
 });
 
 test("every class the components use has a style", () => {
-  for (const file of ["frame", "drawer", "choices"]) {
+  for (const file of [
+    "frame",
+    "drawer",
+    "choices",
+    "browser",
+    "tabs",
+    "tree",
+  ]) {
     const code = readFileSync(
       new URL(`../src/${file}.tsx`, import.meta.url),
       "utf8",

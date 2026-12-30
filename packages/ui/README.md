@@ -84,6 +84,9 @@ import them yourself, as above, add
 | `Checklist`                       | Things to do, each with a box that is checked when it is done.                                                                                    |
 | `Says`                            | What just happened, in a line that a screen reader reads out when it changes. Green with `good`, red with `good={false}`.                         |
 | `Note`                            | A few words that explain something, in a pale box.                                                                                                |
+| `PretendBrowser`                  | A pretend browser: an address, over a page you draw. It can have Back, Forward, a button to load the page again, and the page's title.            |
+| `Tabs`                            | A row of tabs, one of them open, that can each have a close button and a dot. The arrow keys move along it.                                       |
+| `Tree`                            | Folders and files that open and shut. The arrow keys move along it, and a name can be typed in place.                                             |
 
 Every prop is described in the TypeScript types, so your editor shows it.
 
@@ -153,6 +156,53 @@ export default function Lamp() {
         Save
       </Button>
       <Says good={saved ? true : undefined}>{saved ? "Saved!" : ""}</Says>
+    </div>
+  );
+}
+```
+
+`Tree`, `Tabs` and `PretendBrowser` only show what you give them. What is open,
+picked or named is yours to keep:
+
+```tsx
+import { useState } from "react";
+import { Button, PretendBrowser, Tabs, Tree } from "@splatlabsgames/ui";
+
+export default function Site() {
+  const [names, setNames] = useState<Record<string, string>>({
+    home: "index.html",
+    pets: "pets.html",
+  });
+  const [folders, setFolders] = useState(new Set(["site"]));
+  const [picked, setPicked] = useState("home");
+  const [naming, setNaming] = useState<{ id: string; problem?: string }>();
+  const pages = Object.entries(names).map(([id, name]) => ({ id, name }));
+  const page = names[picked] === undefined ? "home" : picked;
+  return (
+    <div style={{ display: "grid", gap: 8 }}>
+      <Tree
+        label="Files"
+        items={[{ id: "site", name: "my-site", items: pages }]}
+        open={folders}
+        picked={picked}
+        naming={naming}
+        onTurn={(id, open) => setFolders(new Set(open ? [id] : []))}
+        onPick={setPicked}
+        onName={(id, name) => {
+          if (!name.endsWith(".html")) {
+            setNaming({ id, problem: "End the name with .html" });
+            return;
+          }
+          setNames({ ...names, [id]: name });
+          setNaming(undefined);
+        }}
+        onStopNaming={() => setNaming(undefined)}
+      />
+      <Button onClick={() => setNaming({ id: page })}>Rename</Button>
+      <Tabs label="Open files" tabs={pages} open={page} onOpen={setPicked} />
+      <PretendBrowser site="my-site.example" path={`/${names[page]}`}>
+        This is {names[page]}.
+      </PretendBrowser>
     </div>
   );
 }
@@ -235,7 +285,8 @@ export default function Star() {
 - **The icons are Font Awesome's,** which adds a `<style>` of its own to the
   page. If your site doesn't allow that,
   [load its stylesheet yourself](https://docs.fontawesome.com/web/dig-deeper/security#content-security-policy).
-- **It stays small.** Something goes in here once two widgets use it.
+- **It stays small.** Something goes in here once two widgets use it, or when it
+  is a plain control that any widget could use.
 
 The [electronics kit](https://www.npmjs.com/package/@splatlabsgames/electronics-kit)
 is built with these parts.

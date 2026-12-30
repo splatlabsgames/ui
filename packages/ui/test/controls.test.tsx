@@ -1,9 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { useState } from "react";
-import { act } from "react";
 
-import { button, draw, press } from "./page";
+import { button, draw, press, set } from "./page";
 
 import {
   Button,
@@ -17,26 +16,6 @@ import {
 
 const find = <Kind extends HTMLElement>(selector: string) =>
   document.querySelector<Kind>(selector)!;
-
-/** Types into a box or picks from a list, as React hears it. */
-async function set(
-  target: HTMLInputElement | HTMLSelectElement,
-  value: string,
-) {
-  const proto =
-    target instanceof window.HTMLSelectElement
-      ? window.HTMLSelectElement.prototype
-      : window.HTMLInputElement.prototype;
-  await act(async () => {
-    Object.getOwnPropertyDescriptor(proto, "value")!.set!.call(target, value);
-    target.dispatchEvent(
-      new window.Event(
-        target instanceof window.HTMLSelectElement ? "change" : "input",
-        { bubbles: true },
-      ),
-    );
-  });
-}
 
 test("a button says its look, and whether it is pressed", async () => {
   let presses = 0;

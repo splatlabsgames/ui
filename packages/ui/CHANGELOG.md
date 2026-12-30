@@ -5,6 +5,14 @@ starts with `0.`, any release may change the API.
 
 ## Unreleased
 
+- `PretendBrowser`: a pretend browser with an address, over a page you draw.
+  It was in the web toys. New here: a Forward button, a tab that shows the
+  page's title, and Back and Forward buttons that stay in the bar when there is
+  nowhere to go.
+- `Tabs`: a row of tabs that can be closed, such as open files.
+- `Tree`: folders and files that open and shut, with a name that can be typed
+  in place.
+
 ## 0.1.2 (2026-12-29)
 
 - `useToy`, with `ToyProps`, `ToyFrame` and `onOff`: what a small widget with

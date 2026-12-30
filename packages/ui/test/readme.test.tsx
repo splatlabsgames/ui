@@ -1,4 +1,4 @@
-import { button, draw, key, press } from "./page";
+import { button, draw, key, press, set } from "./page";
 
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -10,10 +10,16 @@ import { blocksIn } from "./readme";
 
 test("the README's components do what it says", async () => {
   const blocks = await blocksIn("README.md");
-  assert.equal(blocks.length, 4);
-  const [Counter, Shapes, Lamp, Star] = blocks.map(
+  assert.equal(blocks.length, 5);
+  const [Counter, Shapes, Lamp, Site, Star] = blocks.map(
     (block) => block.default,
-  ) as [ComponentType, ComponentType, ComponentType, ComponentType];
+  ) as [
+    ComponentType,
+    ComponentType,
+    ComponentType,
+    ComponentType,
+    ComponentType,
+  ];
 
   await draw(<Counter />);
   const progress = () =>
@@ -42,6 +48,23 @@ test("the README's components do what it says", async () => {
     document.querySelectorAll(".splat-checklist-item[data-done]").length,
     1,
   );
+
+  await draw(<Site />);
+  const address = () =>
+    document.querySelector(".splat-browser-address")!.textContent;
+  await press(button("pets.html"));
+  assert.match(address()!, /my-site\.example\/pets\.html$/);
+  await press(button("Rename"));
+  const box = () => document.querySelector<HTMLInputElement>("input")!;
+  await set(box(), "cats");
+  await key(box(), "Enter");
+  assert.match(
+    document.querySelector("[role='alert']")!.textContent!,
+    /End the name/,
+  );
+  await set(box(), "cats.html");
+  await key(box(), "Enter");
+  assert.match(address()!, /\/cats\.html$/);
 
   await draw(<Star />);
   assert.equal(document.querySelector("span")!.className, "star twinkle");

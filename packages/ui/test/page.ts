@@ -80,3 +80,23 @@ export async function key(target: EventTarget, name: string) {
     );
   });
 }
+
+/** Types into a box or picks from a list, as React hears it. */
+export async function set(
+  target: HTMLInputElement | HTMLSelectElement,
+  value: string,
+) {
+  const proto =
+    target instanceof window.HTMLSelectElement
+      ? window.HTMLSelectElement.prototype
+      : window.HTMLInputElement.prototype;
+  await act(async () => {
+    Object.getOwnPropertyDescriptor(proto, "value")!.set!.call(target, value);
+    target.dispatchEvent(
+      new window.Event(
+        target instanceof window.HTMLSelectElement ? "change" : "input",
+        { bubbles: true },
+      ),
+    );
+  });
+}

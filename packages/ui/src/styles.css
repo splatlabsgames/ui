@@ -108,12 +108,35 @@
  * What a page often sets on every element or button. These weigh more than
  * a page's own `*` and `button`, wherever it loads them.
  */
-:is(.splat-frame, .splat-drawer, .splat-choices),
-:is(.splat-frame, .splat-drawer, .splat-choices) :where(*) {
+:is(
+  .splat-frame,
+  .splat-drawer,
+  .splat-choices,
+  .splat-browser,
+  .splat-tabs,
+  .splat-tree
+),
+:is(
+    .splat-frame,
+    .splat-drawer,
+    .splat-choices,
+    .splat-browser,
+    .splat-tabs,
+    .splat-tree
+  )
+  :where(*) {
   box-sizing: border-box;
 }
 
-:is(.splat-frame, .splat-drawer, .splat-choices) :is(button, h2) {
+:is(
+    .splat-frame,
+    .splat-drawer,
+    .splat-choices,
+    .splat-browser,
+    .splat-tabs,
+    .splat-tree
+  )
+  :is(button, h2) {
   letter-spacing: normal;
   text-transform: none;
 }
@@ -979,4 +1002,293 @@
   background: var(--splat-accent-soft);
   border: 2px solid var(--splat-accent);
   border-radius: 12px;
+}
+
+/* ---- The pretend browser ---- */
+
+.splat-browser {
+  /* Its own colors: a web page is white, whatever the look. */
+  --splat-browser-chrome: #dfe6f0;
+  --splat-browser-paper: #ffffff;
+  --splat-browser-ink: #1b1b1f;
+  --splat-browser-quiet: #5a6478;
+  --splat-browser-line: #c3ccd9;
+
+  overflow: hidden;
+  min-width: 0;
+  color: var(--splat-browser-ink);
+  background: var(--splat-browser-paper);
+  border: 2px solid var(--splat-edge);
+  border-radius: 12px;
+  font-family: var(--splat-font, inherit);
+  line-height: 1.4;
+}
+
+.splat-browser-top {
+  display: flex;
+  padding: 6px 8px 0;
+  background: var(--splat-browser-chrome);
+}
+
+/* It is the same white as the page's address, and joins the bar under it. */
+.splat-browser-tab {
+  min-width: 90px;
+  min-height: 28px;
+  max-width: min(100%, 260px);
+  padding: 4px 12px;
+  overflow: hidden;
+  background: var(--splat-browser-paper);
+  border: 2px solid var(--splat-browser-line);
+  border-bottom: 0;
+  border-radius: 9px 9px 0 0;
+  font-size: 13px;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Where the bar is too narrow for both, the address goes under the buttons. */
+.splat-browser-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  background: var(--splat-browser-chrome);
+  border-bottom: 2px solid var(--splat-edge);
+}
+
+.splat-browser-button {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  margin: 0;
+  padding: 0;
+  color: var(--splat-ink);
+  background: var(--splat-browser-paper);
+  border: 2px solid var(--splat-browser-line);
+  border-radius: 50%;
+  cursor: pointer;
+  font: inherit;
+  font-size: 15px;
+}
+
+/* Nowhere to go back or forward to. */
+.splat-browser-button[aria-disabled="true"] {
+  color: var(--splat-browser-quiet);
+  background: none;
+  border-style: dashed;
+  cursor: default;
+}
+
+.splat-browser-address {
+  display: flex;
+  min-width: 0;
+  flex: 1 1 180px;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  color: var(--splat-browser-quiet);
+  background: var(--splat-browser-paper);
+  border: 2px solid var(--splat-browser-line);
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.splat-browser-words {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.splat-browser-address strong {
+  color: var(--splat-browser-ink);
+}
+
+.splat-browser-page {
+  position: relative;
+  min-height: 190px;
+  font-weight: 600;
+}
+
+/* ---- Tabs ---- */
+
+/* A tab that doesn't fit goes on to the next row, so none is out of sight. */
+.splat-tabs {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  gap: 4px;
+  font-family: var(--splat-font, inherit);
+}
+
+.splat-tab {
+  display: flex;
+  min-width: 0;
+  max-width: 100%;
+  align-items: stretch;
+  color: var(--splat-drawer-ink);
+  background: var(--splat-row);
+  border: 2px solid var(--splat-row-edge);
+  border-radius: 10px;
+}
+
+.splat-tab:hover {
+  background: var(--splat-row-hover);
+  border-color: var(--splat-row-edge-hover);
+}
+
+/* The open one has a thick line under it too, and not only another color. */
+.splat-tab[data-open] {
+  background: var(--splat-picked);
+  border-color: var(--splat-picked-edge);
+  box-shadow: inset 0 -3px 0 var(--splat-picked-edge);
+}
+
+.splat-tab-name,
+.splat-tab-close {
+  min-height: 36px;
+  margin: 0;
+  color: inherit;
+  background: none;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.splat-tab-name {
+  min-width: 0;
+  padding: 4px 12px;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+
+.splat-tab-close {
+  width: 32px;
+  flex: none;
+  padding: 0;
+  color: var(--splat-drawer-quiet);
+}
+
+.splat-tab-close:hover {
+  color: var(--splat-drawer-ink);
+  background: var(--splat-tint-strong);
+}
+
+.splat-tab-dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-left: 7px;
+  background: currentcolor;
+  border-radius: 50%;
+}
+
+/* ---- A tree of folders and files ---- */
+
+.splat-tree {
+  min-width: 0;
+  color: var(--splat-drawer-ink);
+  font-family: var(--splat-font, inherit);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.splat-tree-row {
+  display: flex;
+  min-height: 34px;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 8px 3px calc(4px + (var(--splat-tree-level) - 1) * 16px);
+  border: 2px solid transparent;
+  border-radius: 9px;
+  cursor: pointer;
+}
+
+.splat-tree-row:hover {
+  background: var(--splat-row-hover);
+}
+
+.splat-tree-row[aria-selected="true"] {
+  background: var(--splat-picked);
+  border-color: var(--splat-picked-edge);
+}
+
+.splat-tree-turn,
+.splat-tree-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+}
+
+.splat-tree-turn {
+  width: 14px;
+  font-size: 11px;
+}
+
+.splat-tree-icon {
+  width: 20px;
+  color: var(--splat-drawer-quiet);
+}
+
+.splat-tree-icon[data-folder] {
+  color: var(--splat-brand-strong);
+}
+
+.splat-tree-name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.splat-tree-naming {
+  min-width: 0;
+  flex: 1;
+}
+
+.splat-tree-problem {
+  display: block;
+  margin-top: 6px;
+  color: var(--splat-bad);
+  font-size: 13px;
+}
+
+.splat-tree-problem:empty {
+  margin-top: 0;
+}
+
+/* A finger needs more room than a mouse. */
+@media (pointer: coarse) {
+  .splat-tab-name,
+  .splat-tab-close,
+  .splat-tree-row {
+    min-height: 44px;
+  }
+
+  .splat-tab-close {
+    width: 40px;
+  }
+}
+
+:is(
+  .splat-browser-button,
+  .splat-tab-name,
+  .splat-tab-close,
+  .splat-tabs,
+  .splat-tree-row
+):focus-visible {
+  outline: 3px solid var(--splat-focus);
+  outline-offset: 2px;
+}
+
+/* Inside its row, which the next row touches. */
+.splat-tree-row:focus-visible {
+  outline-offset: -3px;
 }
