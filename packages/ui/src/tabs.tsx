@@ -13,6 +13,8 @@ export type Tab = {
    * words, such as "not saved yet".
    */
   dot?: string;
+  /** It can't be closed: it has no close button. */
+  stays?: boolean;
 };
 
 /**
@@ -35,7 +37,7 @@ export function Tabs({
   /** The `id` of the element that shows what is in the open tab. */
   panel?: string;
   onOpen: (id: string) => void;
-  /** With this, each tab has a button that closes it. */
+  /** With this, each tab has a button that closes it, but one that `stays`. */
   onClose?: (id: string) => void;
 }) {
   const rowRef = useRef<HTMLDivElement>(null);
@@ -65,7 +67,7 @@ export function Tabs({
     if (event.altKey || event.ctrlKey || event.metaKey) return;
     if (event.key === "Delete" && onClose) {
       event.preventDefault();
-      close(tabs[at]!.id);
+      if (!tabs[at]!.stays) close(tabs[at]!.id);
       return;
     }
     const last = tabs.length - 1;
@@ -120,7 +122,7 @@ export function Tabs({
               </span>
             ) : null}
           </button>
-          {onClose ? (
+          {onClose && !tab.stays ? (
             <button
               type="button"
               className="splat-tab-close"

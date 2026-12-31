@@ -5,6 +5,13 @@ starts with `0.`, any release may change the API.
 
 ## Unreleased
 
+- `PretendBrowser`: with `onExpand` there is a button after the address that
+  makes the browser bigger, or smaller again when it is `expanded`. `https` as
+  false leaves `https://` out of the address.
+- A long address in a `PretendBrowser` is cut short in its folders first, so
+  its end can still be read.
+- `Tabs`: a tab that `stays` can't be closed.
+
 ## 0.1.3 (2026-12-30)
 
 - `PretendBrowser`: a pretend browser with an address, over a page you draw.

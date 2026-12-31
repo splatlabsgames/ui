@@ -115,3 +115,28 @@ test("a page may keep a tab open, and tabs may have no close button", async () =
   await key(focused(), "Delete");
   assert.equal(document.querySelectorAll("button").length, 1);
 });
+
+test("a tab that stays has no close button, and Delete leaves it", async () => {
+  const closed: string[] = [];
+  await draw(
+    <Tabs
+      label="Open files"
+      tabs={[
+        { id: "notes", name: "notes.md", stays: true },
+        { id: "a", name: "a.html" },
+      ]}
+      open="notes"
+      onOpen={() => {}}
+      onClose={(id) => closed.push(id)}
+    />,
+  );
+  assert.deepEqual(
+    [...document.querySelectorAll("button")].map(
+      (one) => one.getAttribute("aria-label") ?? one.textContent,
+    ),
+    ["notes.md", "a.html", "Close a.html"],
+  );
+  button("notes.md").focus();
+  await key(focused(), "Delete");
+  assert.deepEqual(closed, []);
+});

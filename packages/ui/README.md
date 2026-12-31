@@ -69,24 +69,24 @@ import them yourself, as above, add
 
 ## The parts
 
-| Part                              | What it is                                                                                                                                        |
-| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `WidgetFrame`                     | A widget's box: a title bar with Expand, a stage, and a bar under it. On a narrow screen the title bar's buttons go in a menu. It takes the keys. |
-| `FrameButton`                     | A button for the title bar (`tools`) or the bar under the stage (`bar`). With `pressed` it is on or off.                                          |
-| `FrameProgress`                   | Words at the start of the bar, such as "3 of 10".                                                                                                 |
-| `Drawer`                          | A header that opens and shuts what is under it. With a `storageKey`, the browser remembers.                                                       |
-| `TileDrawer`, `Tile`              | A drawer of rows to pick from, each with a picture and a name.                                                                                    |
-| `PictureChoices`, `PictureChoice` | Big choices, with a picture, a name and a few words.                                                                                              |
-| `Button`                          | A button on the stage. `look="main"` is the one to press next, and `look="danger"` is for what can't be undone. With `pressed` it is on or off.   |
-| `Switch`                          | A switch that is on or off, and says which.                                                                                                       |
-| `PickList`                        | One thing picked from a short list.                                                                                                               |
-| `TextBox`                         | A box to type a few words in.                                                                                                                     |
-| `Checklist`                       | Things to do, each with a box that is checked when it is done.                                                                                    |
-| `Says`                            | What just happened, in a line that a screen reader reads out when it changes. Green with `good`, red with `good={false}`.                         |
-| `Note`                            | A few words that explain something, in a pale box.                                                                                                |
-| `PretendBrowser`                  | A pretend browser: an address, over a page you draw. It can have Back, Forward, a button to load the page again, and the page's title.            |
-| `Tabs`                            | A row of tabs, one of them open, that can each have a close button and a dot. The arrow keys move along it.                                       |
-| `Tree`                            | Folders and files that open and shut. The arrow keys move along it, and a name can be typed in place.                                             |
+| Part                              | What it is                                                                                                                                                    |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `WidgetFrame`                     | A widget's box: a title bar with Expand, a stage, and a bar under it. On a narrow screen the title bar's buttons go in a menu. It takes the keys.             |
+| `FrameButton`                     | A button for the title bar (`tools`) or the bar under the stage (`bar`). With `pressed` it is on or off.                                                      |
+| `FrameProgress`                   | Words at the start of the bar, such as "3 of 10".                                                                                                             |
+| `Drawer`                          | A header that opens and shuts what is under it. With a `storageKey`, the browser remembers.                                                                   |
+| `TileDrawer`, `Tile`              | A drawer of rows to pick from, each with a picture and a name.                                                                                                |
+| `PictureChoices`, `PictureChoice` | Big choices, with a picture, a name and a few words.                                                                                                          |
+| `Button`                          | A button on the stage. `look="main"` is the one to press next, and `look="danger"` is for what can't be undone. With `pressed` it is on or off.               |
+| `Switch`                          | A switch that is on or off, and says which.                                                                                                                   |
+| `PickList`                        | One thing picked from a short list.                                                                                                                           |
+| `TextBox`                         | A box to type a few words in.                                                                                                                                 |
+| `Checklist`                       | Things to do, each with a box that is checked when it is done.                                                                                                |
+| `Says`                            | What just happened, in a line that a screen reader reads out when it changes. Green with `good`, red with `good={false}`.                                     |
+| `Note`                            | A few words that explain something, in a pale box.                                                                                                            |
+| `PretendBrowser`                  | A pretend browser: an address, over a page you draw. It can have Back, Forward, a button to load the page again, one to make it bigger, and the page's title. |
+| `Tabs`                            | A row of tabs, one of them open, that can each have a close button and a dot. One that `stays` can't be closed. The arrow keys move along it.                 |
+| `Tree`                            | Folders and files that open and shut. The arrow keys move along it, and a name can be typed in place.                                                         |
 
 Every prop is described in the TypeScript types, so your editor shows it.
 

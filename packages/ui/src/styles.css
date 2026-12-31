@@ -1098,9 +1098,21 @@
 }
 
 .splat-browser-words {
+  display: flex;
   min-width: 0;
+  flex: 1;
+}
+
+.splat-browser-words :is(strong, .splat-browser-folders, .splat-browser-end) {
+  min-width: 0;
+  flex: 0 1 auto;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+/* These give way first, so the end of a long address can still be read. */
+.splat-browser-words .splat-browser-folders {
+  flex-shrink: 1000;
 }
 
 .splat-browser-address strong {

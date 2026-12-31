@@ -48,3 +48,44 @@ test("Back stays in the bar, and does nothing, with nowhere to go", async () => 
   await press(button("Load the page again"));
   assert.deepEqual(went, ["forward", "again"]);
 });
+
+test("an address is whole however it is cut, and https:// can be left out", async () => {
+  const path = "/birds/owls/thanks.html?from=/a/b#top";
+  const { room, again } = await draw(
+    <PretendBrowser site="pets.example" path={path} https={false}>
+      Owls
+    </PretendBrowser>,
+  );
+  const words = () => room.querySelector<HTMLElement>(".splat-browser-words")!;
+  assert.equal(words().textContent, `pets.example${path}`);
+  assert.equal(words().title, `pets.example${path}`);
+  const part = (name: string) =>
+    room.querySelector(`.splat-browser-${name}`)?.textContent;
+  assert.equal(part("folders"), "/birds/owls");
+  assert.equal(part("end"), "/thanks.html?from=/a/b#top");
+  await again(
+    <PretendBrowser site="pets.example" path="/">
+      Owls
+    </PretendBrowser>,
+  );
+  assert.equal(words().textContent, "https://pets.example/");
+  assert.equal(part("folders"), undefined);
+});
+
+test("a button after the address makes the browser bigger, and smaller", async () => {
+  let presses = 0;
+  const browser = (expanded: boolean) => (
+    <PretendBrowser
+      site="pets.example"
+      expanded={expanded}
+      onExpand={() => (presses += 1)}
+    >
+      Owls
+    </PretendBrowser>
+  );
+  const { again } = await draw(browser(false));
+  await press(button("Make the browser bigger"));
+  await again(browser(true));
+  await press(button("Make the browser smaller"));
+  assert.equal(presses, 2);
+});
