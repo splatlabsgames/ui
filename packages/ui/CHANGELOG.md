@@ -5,6 +5,8 @@ starts with `0.`, any release may change the API.
 
 ## Unreleased
 
+## 0.1.4 (2026-12-31)
+
 - `PretendBrowser`: with `onExpand` there is a button after the address that
   makes the browser bigger, or smaller again when it is `expanded`. `https` as
   false leaves `https://` out of the address.
